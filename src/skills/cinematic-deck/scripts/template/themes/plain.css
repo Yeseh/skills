@@ -38,6 +38,11 @@
   --group-bg: oklch(.97 .004 var(--hue));
   --edge-color: oklch(.62 .01 var(--hue));
   --node-shadow: var(--shadow);
+
+  /* 3D (deck/scene.js): no backdrop scene (set --scene: facets for calm drifting stones),
+   * matte lit in-slide scenes */
+  --scene: none;
+  --scene-material: solid;
 }
 
 .kicker { font: 600 22px/1 var(--font-sans); letter-spacing: 0; }

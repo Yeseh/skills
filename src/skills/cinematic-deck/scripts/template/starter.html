@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="deck/deck.css">
   <link rel="stylesheet" href="deck/diagram.css">
   <link rel="stylesheet" href="deck/base.css">
+  <link rel="stylesheet" href="deck/scene.css">
   <link rel="stylesheet" href="theme.css">
   <style>
     /* Deck-specific components. Read theme tokens (var(--accent), var(--line), …) only. */
@@ -32,6 +33,7 @@
   <script type="application/json" id="deck-state">{}</script>
   <script src="deck/deck.js"></script>
   <script src="deck/diagram.js"></script>
+  <script src="deck/scene.js"></script>  <!-- 3D: loads three.js only if the theme or a slide asks for it -->
   <script>
     // Computed values and custom actions, e.g.
     // deck.computed('total', s => …).action('reset-demo', (arg, { state }) => { … });

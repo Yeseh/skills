@@ -1,0 +1,52 @@
+/* Cinematic Deck scenes — layout for the three.js layers in scene.js. No colours are decided here:
+ * labels and fallbacks read theme tokens, and the WebGL content samples them live. */
+
+/* backdrop canvas: above the theme's .backdrop background, below its layers (orbs, vignette, grain) */
+.backdrop > .scene-backdrop {
+  position: absolute; inset: 0; z-index: -1;
+  width: 100%; height: 100%; display: block;
+  transition: opacity 1.2s var(--ease-out, ease);
+}
+html.overview .backdrop > .scene-backdrop { opacity: .35 !important; }
+
+/* in-slide scene: sized by the author (style="height: …"); the canvas and labels fill it */
+[data-scene] { position: relative; width: 100%; height: 640px; min-height: 240px; flex: none; }
+.slide.full > [data-scene] { flex: 1 1 auto; height: auto; }
+[data-scene] > .scene-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+[data-scene] > :is([data-at], [data-arc], [data-layer], [data-bar]) { display: none !important; }
+
+.scene-labels { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+.scene-label {
+  position: absolute; left: 0; top: 0;
+  transform: translate(-50%, -50%);
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 6px 12px; white-space: nowrap;
+  font: var(--scene-label-font, 500 20px/1.15 var(--font-mono));
+  color: var(--fg);
+  background: var(--scene-label-bg, color-mix(in oklab, var(--surface-solid) 82%, transparent));
+  border: var(--border-width, 1px) solid var(--line);
+  border-radius: var(--radius);
+  transition: opacity .35s var(--ease-out, ease), color .35s, border-color .35s;
+}
+.scene-label small { font: 400 .8em/1.1 var(--font-sans); color: var(--muted); }
+.scene-label.current { color: var(--accent); border-color: var(--accent); }
+.scene-label.down { color: var(--danger); border-color: var(--danger); }
+.scene-label.side { transform: translate(18px, -50%); }
+.scene-label.below { transform: translate(-50%, 0); background: none; border-color: transparent; color: var(--muted); }
+.scene-label.below.current { color: var(--fg); }
+.scene-label.value {
+  transform: translate(-50%, -100%); background: none; border-color: transparent;
+  font: var(--display-weight, 700) 44px/1 var(--font-display); letter-spacing: var(--display-tracking, 0);
+}
+
+/* three.js unavailable (offline, no WebGL): the scene's aria-label stands in, framed like a placeholder */
+[data-scene][data-scene-state="failed"] {
+  display: grid; place-items: center;
+  border: var(--border-width, 1px) dashed var(--line); border-radius: var(--radius-lg);
+}
+[data-scene][data-scene-state="failed"]::after {
+  content: attr(aria-label); max-width: 80%; text-align: center;
+  font: 400 var(--size-lede, 32px)/1.3 var(--font-sans); color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) { .scene-label { transition: none; } }

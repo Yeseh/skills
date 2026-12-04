@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="../scripts/template/deck/deck.css">
   <link rel="stylesheet" href="../scripts/template/deck/diagram.css">
   <link rel="stylesheet" href="../scripts/template/deck/base.css">
+  <link rel="stylesheet" href="../scripts/template/deck/scene.css">
   <link rel="stylesheet" href="../scripts/template/themes/nocturne.css" id="theme" data-name="nocturne">
   <style>
     /* Showcase-only components. They read theme tokens only, so every theme restyles them. */
@@ -154,6 +155,12 @@
     .ridge.mid { fill: color-mix(in oklab, var(--accent) 20%, var(--bg)); }
     .ridge.near { fill: color-mix(in oklab, var(--fg) 10%, var(--bg-2)); }
     .depth .display { margin-top: -220px; }
+
+    /* 3D scenes */
+    .scene-split { grid-template-columns: 1fr 1.25fr; }
+    .scene-split [data-scene] { height: 860px; }
+    .stack-slide [data-scene] { height: 700px; }
+    .bars-3d [data-scene] { height: 640px; width: 1500px; }
 
     /* recap */
     .recap { list-style: none; margin: 8px 0; padding: 0; display: flex; flex-direction: column; gap: 16px; font-size: 40px; line-height: 1.3; }
@@ -324,6 +331,28 @@
         <aside class="notes"><p>Five presses. Nodes use <code>data-step</code>; edges inherit the later step of their two nodes, so the lines draw in as their endpoints arrive.</p></aside>
       </section>
 
+      <!-- 7b ─ 3D layers -->
+      <section class="slide split scene-split stack-slide" id="stack" data-hue="220" data-transition="zoom" data-title="The platform as layers">
+        <div>
+          <p class="kicker" data-anim="fade">3D · layers · builds</p>
+          <h2 class="heading" data-split="words" data-delay="100">The same platform, as a stack.</h2>
+          <div class="captions swap">
+            <p data-step="0" data-step-until="0" class="muted">Press → to stack the layers.</p>
+            <p data-step="1" data-step-until="1"><b>Edge</b> is what users touch first.</p>
+            <p data-step="2" data-step-until="2"><b>Compute</b> sits on top of the data it reads.</p>
+            <p data-step="3" data-step-until="3"><b>Data</b> carries the state, so it changes slowest.</p>
+            <p data-step="4" data-step-until="4"><b>Operate</b> runs under all of it. The theme decides glass, wire or matte.</p>
+          </div>
+        </div>
+        <div data-scene="layers" aria-label="Four platform layers stacked: edge, compute, data, operate">
+          <b data-layer="Edge" data-detail="CDN · WAF" data-step="1"></b>
+          <b data-layer="Compute" data-detail="LB · API containers" data-step="2"></b>
+          <b data-layer="Data" data-detail="cache · database" data-step="3"></b>
+          <b data-layer="Operate" data-detail="queue · telemetry" data-step="4"></b>
+        </div>
+        <aside class="notes"><p>Four presses. Each <code>data-layer</code> is an ordinary <code>data-step</code> element; the newest layer lifts and takes the accent. Press <kbd>T</kbd> here to see the theme change the material.</p></aside>
+      </section>
+
       <!-- 8 ─ Request trace -->
       <section class="slide full" id="trace" data-hue="220" data-title="Follow a request">
         <header class="slide-head">
@@ -412,6 +441,29 @@
         <aside class="notes"><p>Nine presses, one message each. Replies are dashed. Actors and messages are plain HTML; the engine places them on the grid.</p></aside>
       </section>
 
+      <!-- 10b ─ 3D globe -->
+      <section class="slide split scene-split" id="regions" data-hue="200" data-transition="zoom" data-title="Go multi-region">
+        <div>
+          <p class="kicker" data-anim="fade">3D · globe · state</p>
+          <h2 class="heading" data-split="words" data-delay="100">Three regions, one write path.</h2>
+          <div class="captions swap">
+            <p data-step="0" data-step-until="0" class="muted">Press → to place the regions.</p>
+            <p data-step="1" data-step-until="1"><b>Primary</b> in Dublin takes every write.</p>
+            <p data-step="2" data-step-until="2"><b>Replicas</b> in Virginia and Singapore serve local reads.</p>
+            <p data-step="3"><b>Replication</b> streams changes out. Fail the primary to see it go red.</p>
+          </div>
+          <p data-step="3"><button class="btn" data-action="toggle:primaryDown" data-class="primary: primaryDown"><span data-tpl="{failLabel}"></span></button></p>
+        </div>
+        <div data-scene="globe" aria-label="Globe with a primary region in Dublin replicating to Virginia and Singapore">
+          <b data-at="53.3,-6.3" data-label="eu-west" data-detail="primary" data-step="1" data-class="down: primaryDown"></b>
+          <b data-at="39,-77.5" data-label="us-east" data-detail="replica" data-step="2"></b>
+          <b data-at="1.35,103.8" data-label="ap-southeast" data-detail="replica" data-step="2"></b>
+          <b data-arc="eu-west>us-east" data-flow data-step="3" data-class="down: primaryDown"></b>
+          <b data-arc="eu-west>ap-southeast" data-flow data-step="3" data-class="down: primaryDown"></b>
+        </div>
+        <aside class="notes"><p>Three presses, then click the button. The globe turns to face the newest items (<code>.current</code>); <code>data-class="down: primaryDown"</code> on a point or arc marks it failed and stops its packets.</p></aside>
+      </section>
+
       <!-- 11 ─ Numbers -->
       <section class="slide" id="numbers" data-hue="150" data-transition="push" data-title="Numbers">
         <p class="kicker" data-anim="fade">Counters · drawn charts</p>
@@ -451,6 +503,19 @@
           <div class="bar" data-anim="rise" data-style="--v: pct.morph"><div class="track"><span class="fill"></span></div><b data-bind="votes.morph" data-tween></b><small>Morph</small></div>
         </div>
         <aside class="notes"><p>Votes persist and sync to the speaker view. <code>clearVotes</code> is a custom action at the bottom of the file.</p></aside>
+      </section>
+
+      <!-- 12b ─ 3D bars -->
+      <section class="slide center bars-3d" id="poll-3d" data-hue="18" data-transition="morph" data-title="The poll, in depth">
+        <p class="kicker" data-anim="fade">3D · bars · live state</p>
+        <h2 class="heading" data-split="words" data-delay="100">Same votes, one more dimension.</h2>
+        <div data-scene="bars" aria-label="Bar chart of the transition poll" data-unit="">
+          <b data-bar="Cinematic" data-value="votes.cinematic"></b>
+          <b data-bar="Push" data-value="votes.push"></b>
+          <b data-bar="Zoom" data-value="votes.zoom"></b>
+          <b data-bar="Morph" data-value="votes.morph"></b>
+        </div>
+        <aside class="notes"><p>Bars read <code>data-value</code> as a state path, so they grow live as votes arrive from the previous slide or the speaker view. The leader takes the accent.</p></aside>
       </section>
 
       <!-- 13 ─ Accent (state drives tokens) -->
@@ -534,11 +599,12 @@
     {
       "name": "", "theme": "nocturne", "pick": "orbit", "mood": "aurora",
       "votes": { "cinematic": 0, "push": 0, "zoom": 0, "morph": 0 },
-      "rate": 1, "cacheDown": false, "req": { "hops": [], "total": 0, "running": false }
+      "rate": 1, "cacheDown": false, "primaryDown": false, "req": { "hops": [], "total": 0, "running": false }
     }
   </script>
   <script src="../scripts/template/deck/deck.js"></script>
   <script src="../scripts/template/deck/diagram.js"></script>
+  <script src="../scripts/template/deck/scene.js"></script>
   <script>
     const picks = { orbit: ['Orbit', 165], prism: ['Prism', 300], wave: ['Wave', 215] };
     const moods = { aurora: ['Aurora', 275], ember: ['Ember', 30], lagoon: ['Lagoon', 195], moss: ['Moss', 135] };
@@ -551,6 +617,7 @@
       .computed('moodLabel', s => moods[s.mood]?.[0] ?? 'Aurora')
       .computed('moodHue', s => moods[s.mood]?.[1] ?? 275)
       .computed('themeLabel', s => themes[s.theme] ?? 'Nocturne')
+      .computed('failLabel', s => s.primaryDown ? 'Restore the primary' : 'Fail the primary')
       .computed('eventsPerSec', s => Math.round((s.rate ?? 1) * 12500))
       .computed('totalVotes', s => Object.values(s.votes).reduce((a, b) => a + b, 0))
       .computed('pct', s => {

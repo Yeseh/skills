@@ -42,6 +42,12 @@
   --group-bg: oklch(.85 .1 225 / .04);
   --edge-color: oklch(.85 .08 225 / .85);
   --edge-width: 1.6;
+
+  /* 3D (deck/scene.js): a drafting floor with wireframe solids, wireframe in-slide scenes */
+  --scene: lattice;
+  --scene-material: wire;
+  --scene-opacity: .75;
+  --scene-line: oklch(.85 .1 225 / .5);
 }
 
 .btn { border-radius: var(--radius); font-family: var(--font-mono); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; font-size: 22px; }

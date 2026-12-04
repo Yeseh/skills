@@ -109,6 +109,7 @@ function lint() {
     for (const el of slide.querySelectorAll('[data-morph] [data-anim], [data-morph][data-anim]')) problems.push(`${label}: data-anim inside a data-morph element breaks the morph: ${el.outerHTML.slice(0, 80)}`);
     for (const img of slide.querySelectorAll('img:not([alt])')) problems.push(`${label}: image without alt text: ${img.getAttribute('src')}`);
     if (!slide.querySelector('.notes')) problems.push(`${label}: no speaker notes`);
+    for (const el of slide.querySelectorAll('[data-scene]:not([aria-label])')) problems.push(`${label}: data-scene="${el.dataset.scene}" without aria-label (it is the text alternative and the offline fallback)`);
   }
   return problems;
 }
@@ -124,7 +125,10 @@ await page.goto(pathToFileURL(path.resolve(deckPath)).href);
 await page.evaluate(() => localStorage.clear());
 
 const errors = [];
-page.on('requestfailed', r => errors.push(`missing file: ${decodeURI(r.url())}`));
+page.on('requestfailed', r => {
+  if (r.failure()?.errorText === 'net::ERR_ABORTED') return; // cancelled by a navigation, not missing
+  errors.push(`missing file: ${decodeURI(r.url())}`);
+});
 page.on('console', m => {
   if (m.text().startsWith('Failed to load resource')) return; // reported with its URL by requestfailed
   if (m.type() === 'error' || (m.type() === 'warning' && m.text().startsWith('[deck]'))) errors.push(m.text());
@@ -134,6 +138,8 @@ await page.reload();
 await page.waitForFunction(() => window.deck && document.documentElement.classList.contains('ready'), null, { timeout: 10000 })
   .catch(() => errors.push('deck did not boot within 10 s (is deck/deck.js loaded?)'));
 await page.evaluate(() => document.fonts.ready);
+// 3D layers (deck/scene.js) resolve once three.js has loaded or failed and the first frame is drawn.
+await page.evaluate(() => Promise.race([window.deck?.scene?.ready, new Promise(r => setTimeout(r, 15000))]));
 
 const settle = flag('--motion') ? 2600 : 700;
 const report = { shots: [], layout: [], markup: await page.evaluate(lint) };

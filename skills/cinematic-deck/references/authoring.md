@@ -14,6 +14,7 @@ The markup vocabulary of the engine. Everything is HTML attributes on ordinary e
 <script type="application/json" id="deck-state">{ "name": "" }</script>
 <script src="deck/deck.js"></script>
 <script src="deck/diagram.js"></script>
+<script src="deck/scene.js"></script>   <!-- optional 3D; loads three.js only when used -->
 <script>/* deck.computed(…), deck.action(…) */</script>
 ```
 
@@ -98,9 +99,14 @@ Custom actions mutate `state` directly; the engine re-renders after the action.
 
 `→` `Space` next · `←` back · `O` overview · `S` speaker view (second window, synced) · `F` fullscreen · `Esc` close overview · `Shift+R` clear saved state. Keys are ignored while typing in a field.
 
+## 3D scenes
+
+`<div data-scene="globe | layers | bars" aria-label="…">` with hidden item children that take `data-step`, `data-class` and state paths like any other element. The theme decides the material. See the scenes reference.
+
 ## Conflicts the checker reports
 
 - `data-step` and `data-anim` on one element: both animate opacity; wrap one in the other.
 - `data-anim` on or inside a `data-morph` element: the entrance runs during the morph and the geometry jumps.
 - Reusing `data-count` for anything else: it is the counter attribute.
-- Images without `alt`, slides without notes, duplicate slide ids.
+- Images without `alt`, `[data-scene]` without `aria-label`, slides without notes, duplicate slide ids.
+- three.js failing to load (offline, no WebGL) as a `[deck] scene:` console problem.

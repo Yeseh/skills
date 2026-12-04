@@ -18,6 +18,7 @@ Pick the arc that matches the talk's purpose, then fill it with archetypes from 
 | Proposal / RFC / decision | Problem with evidence → constraints → options side by side → recommendation → how it works (diagram) → cost, risk, rollout → the ask |
 | Incident review | Impact in numbers → timeline → what happened (trace / sequence of the failure) → root cause → why defences missed it → actions with owners |
 | Migration plan | Today (diagram) → target (same diagram, changed) → phases as builds → risk per phase → cut-over and rollback |
+| Multi-region / global rollout | Where users are (globe) → today's single region → regions added as builds → replication arcs → fail a region → cost and latency |
 | Teach a concept | Hook question → intuition (visual) → mechanism step by step → worked example (interactive) → pitfalls → recap |
 
 ## Slide archetypes
@@ -33,6 +34,7 @@ Every slide is one archetype with one point. Titles are **assertions**, not topi
 | Request trace | How one call moves; latency; failure | Same diagram + a panel with trace buttons, `data-log`, a failure toggle |
 | Flow | Throughput, pipelines, fan-in/fan-out | Diagram with `flow="packets"`, a `.range` bound to `--flow-rate` |
 | Sequence | Protocols, handshakes, auth flows | `.sequence`, one `data-step` per message |
+| Spatial (3D) | Geography and latency, layered systems, live comparisons | `.slide.split` with text + `data-scene` (`globe`, `layers`, `bars`), one item per step |
 | Code walkthrough | Config, API shape, a key function | `.code` with `data-focus` per step, annotations in a `.swap` |
 | Numbers | Impact, scale, before/after | Large figures with `data-count`, a drawn chart |
 | Comparison | Options, before/after | `.cols-2` / `.cols-3` panels, the recommended one marked with `.on` or the accent |
