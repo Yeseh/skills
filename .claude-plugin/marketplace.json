@@ -1,0 +1,13 @@
+{
+  "name": "skills",
+  "owner": {
+    "name": "yeseh"
+  },
+  "plugins": [
+    {
+      "name": "skills",
+      "version": "0.1.0",
+      "source": "./skills"
+    }
+  ]
+}

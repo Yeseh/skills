@@ -1,9 +1,15 @@
+<<<<<<< Updated upstream
 lockfile_version: '4'
 generated_at: '2026-11-21T13:43:16.548491+00:00'
 apm_version: 0.37.0
 manifest_targets:
 - claude
 - copilot
+=======
+lockfile_version: '1'
+generated_at: '2026-10-20T10:56:24.667497+00:00'
+apm_version: 0.32.0
+>>>>>>> Stashed changes
 dependencies:
 - repo_url: _local/build-guide
   name: build-guide
@@ -737,8 +743,13 @@ deployments:
   runtime: null
   scope: project
   owners:
+<<<<<<< Updated upstream
   - ./instructions/code.instructions.md
   active_owner: ./instructions/code.instructions.md
+=======
+  - .
+  active_owner: .
+>>>>>>> Stashed changes
   content_hash: sha256:8ce8cefab8aa5683552d515feacc271be68d28223b735e8e2fc2bc7064f4209f
 - kind: project-relative
   target: claude
@@ -758,6 +769,15 @@ deployments:
   - ./instructions/documentation.instructions.md
   active_owner: ./instructions/documentation.instructions.md
   content_hash: sha256:42dcf536794c9bebab03f937fa92a675d6dfbace94e771119d76a825c225ccf2
+- kind: project-relative
+  target: claude
+  value: .claude/rules/memory.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:6518bd6183a1431f9cb3408e83a4513669ae3aa4a47dbc0e8091a1d923b881b0
 - kind: project-relative
   target: claude
   value: .claude/rules/typescript.md
@@ -1493,17 +1513,28 @@ deployments:
   runtime: null
   scope: project
   owners:
+<<<<<<< Updated upstream
   - ./skills/visual-artifact
   active_owner: ./skills/visual-artifact
   content_hash: sha256:35033d59932a311f81d80f4f6fc7e45621717f03bc9453732a75ea628da0c399
+=======
+  - .
+  active_owner: .
+  content_hash: sha256:00abf88f2f6517e73397f41a5088994d39fca6fba962a4e2f17bce8f13c487cc
+>>>>>>> Stashed changes
 - kind: project-relative
   target: claude
   value: .claude/skills/visual-artifact/assets/components.js
   runtime: null
   scope: project
   owners:
+<<<<<<< Updated upstream
   - ./skills/visual-artifact
   active_owner: ./skills/visual-artifact
+=======
+  - .
+  active_owner: .
+>>>>>>> Stashed changes
   content_hash: sha256:2c6153d66fff4f95e9cfe1f3c4242cc83331906289af56de6f7c80059b69bd0d
 - kind: project-relative
   target: claude
@@ -1511,8 +1542,13 @@ deployments:
   runtime: null
   scope: project
   owners:
+<<<<<<< Updated upstream
   - ./skills/visual-artifact
   active_owner: ./skills/visual-artifact
+=======
+  - .
+  active_owner: .
+>>>>>>> Stashed changes
   content_hash: sha256:248444a0b8fdcb6af59d51a973d4bb2107bce8b783e8a716a585517ff00f8546
 - kind: project-relative
   target: claude
@@ -1538,8 +1574,13 @@ deployments:
   runtime: null
   scope: project
   owners:
+<<<<<<< Updated upstream
   - ./skills/visual-artifact
   active_owner: ./skills/visual-artifact
+=======
+  - .
+  active_owner: .
+>>>>>>> Stashed changes
   content_hash: sha256:34356fa6051f9977d3c1c121d033af3abfc0f9ea7a542264db57c67f15287141
 - kind: project-relative
   target: claude
@@ -1556,8 +1597,13 @@ deployments:
   runtime: null
   scope: project
   owners:
+<<<<<<< Updated upstream
   - ./skills/visual-artifact
   active_owner: ./skills/visual-artifact
+=======
+  - .
+  active_owner: .
+>>>>>>> Stashed changes
   content_hash: sha256:533aecd2dffa3fb044a7a63a0cbc5a08a432d914a98f5b3fc03a7233822f6eac
 - kind: project-relative
   target: claude
@@ -1565,8 +1611,13 @@ deployments:
   runtime: null
   scope: project
   owners:
+<<<<<<< Updated upstream
   - ./skills/visual-artifact
   active_owner: ./skills/visual-artifact
+=======
+  - .
+  active_owner: .
+>>>>>>> Stashed changes
   content_hash: sha256:5a53aa58a7395b74165caed5fbc21341595f563ed4b879c93c932d9d4283ba2c
 - kind: project-relative
   target: claude
@@ -1574,8 +1625,13 @@ deployments:
   runtime: null
   scope: project
   owners:
+<<<<<<< Updated upstream
   - ./skills/visual-artifact
   active_owner: ./skills/visual-artifact
+=======
+  - .
+  active_owner: .
+>>>>>>> Stashed changes
   content_hash: sha256:03630cd4911e4540b24af79cb8dbbb5219e9f2d637fe907e960a380372f9febc
 - kind: project-relative
   target: claude
@@ -1583,6 +1639,7 @@ deployments:
   runtime: null
   scope: project
   owners:
+<<<<<<< Updated upstream
   - ./skills/visual-artifact
   active_owner: ./skills/visual-artifact
   content_hash: sha256:42b75851174091e7ae49d954b3e3225573c3844b2460b2c7f519721bb2af1b59
@@ -1613,6 +1670,11 @@ deployments:
   - mattpocock/skills/skills/productivity/wait-what
   active_owner: mattpocock/skills/skills/productivity/wait-what
   content_hash: sha256:b41faadf741d51e4ea184148b2d1854d93f947aaf754c7844f70a00f04194999
+=======
+  - .
+  active_owner: .
+  content_hash: sha256:42b75851174091e7ae49d954b3e3225573c3844b2460b2c7f519721bb2af1b59
+>>>>>>> Stashed changes
 - kind: project-relative
   target: claude
   value: .claude/skills/writing-for-agents
@@ -2560,7 +2622,20 @@ deployments:
   content_hash: sha256:ec32cd82993ff5b3ef3c126547429168e6c196782213e075c207f9a621257a3f
 - kind: project-relative
   target: copilot
+<<<<<<< Updated upstream
   value: .github/instructions/code.instructions.md
+=======
+  value: .github/instructions/memory.instructions.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:80a6d31c958ff6876f07307cc61f69371f662f6125f498e4576570b07bc3dec3
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/clean-remove
+>>>>>>> Stashed changes
   runtime: null
   scope: project
   owners:
@@ -2630,6 +2705,117 @@ deployments:
   - .
   active_owner: .
   content_hash: sha256:cfdf113f1f4c3c093e8f5b370c46cae5caabb02e0229e045e0665c255a9c8245
+<<<<<<< Updated upstream
+=======
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/visual-artifact
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/visual-artifact/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:00abf88f2f6517e73397f41a5088994d39fca6fba962a4e2f17bce8f13c487cc
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/visual-artifact/assets/components.js
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:2c6153d66fff4f95e9cfe1f3c4242cc83331906289af56de6f7c80059b69bd0d
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/visual-artifact/assets/styles.css
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:248444a0b8fdcb6af59d51a973d4bb2107bce8b783e8a716a585517ff00f8546
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/visual-artifact/examples/artifact.json
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:448b7235293eef9399dd22b3f3ec7af67bd2fd824a9a8a85c136238b2b252c58
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/visual-artifact/examples/brand/brand.css
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:e591ae712afc633d760343ef336fee641068020ecf169e5a0bc155ce05e501c3
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/visual-artifact/examples/brand/brand.json
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:34356fa6051f9977d3c1c121d033af3abfc0f9ea7a542264db57c67f15287141
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/visual-artifact/examples/brand/logo.svg
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:c2764ff3e0937ed98f497a7e43a290c25313e85b38bbe6390da98f8abc508c4a
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/visual-artifact/examples/recipes/api-change-review.json
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:533aecd2dffa3fb044a7a63a0cbc5a08a432d914a98f5b3fc03a7233822f6eac
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/visual-artifact/examples/recipes/implementation-plan.json
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:5a53aa58a7395b74165caed5fbc21341595f563ed4b879c93c932d9d4283ba2c
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/visual-artifact/examples/recipes/status-report.json
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:03630cd4911e4540b24af79cb8dbbb5219e9f2d637fe907e960a380372f9febc
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/visual-artifact/scripts/render.mjs
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:42b75851174091e7ae49d954b3e3225573c3844b2460b2c7f519721bb2af1b59
+>>>>>>> Stashed changes
 - kind: uri
   target: mcp
   value: mslearn
@@ -2666,6 +2852,84 @@ local_deployed_files:
 - .agents/skills/simplify/SKILL.md
 - .agents/skills/software-factory
 - .agents/skills/software-factory/SKILL.md
+<<<<<<< Updated upstream
+=======
+- .agents/skills/visual-artifact
+- .agents/skills/visual-artifact/SKILL.md
+- .agents/skills/visual-artifact/assets/components.js
+- .agents/skills/visual-artifact/assets/styles.css
+- .agents/skills/visual-artifact/examples/artifact.json
+- .agents/skills/visual-artifact/examples/brand/brand.css
+- .agents/skills/visual-artifact/examples/brand/brand.json
+- .agents/skills/visual-artifact/examples/brand/logo.svg
+- .agents/skills/visual-artifact/examples/recipes/api-change-review.json
+- .agents/skills/visual-artifact/examples/recipes/implementation-plan.json
+- .agents/skills/visual-artifact/examples/recipes/status-report.json
+- .agents/skills/visual-artifact/scripts/render.mjs
+- .claude/rules/code.md
+- .claude/rules/csharp.md
+- .claude/rules/documentation.md
+- .claude/rules/memory.md
+- .claude/rules/typescript.md
+- .claude/skills/humanize-writing
+- .claude/skills/humanize-writing/SKILL.md
+- .claude/skills/humanize-writing/references/rewrite-playbook.md
+- .claude/skills/humanize-writing/references/tells.md
+- .claude/skills/humanize-writing/scripts/aiism_scan.py
+- .claude/skills/humanize-writing/skill-quality-report.json
+- .claude/skills/prove-it
+- .claude/skills/prove-it/SKILL.md
+- .claude/skills/visual-artifact
+- .claude/skills/visual-artifact/SKILL.md
+- .claude/skills/visual-artifact/assets/components.js
+- .claude/skills/visual-artifact/assets/styles.css
+- .claude/skills/visual-artifact/examples/artifact.json
+- .claude/skills/visual-artifact/examples/brand/brand.css
+- .claude/skills/visual-artifact/examples/brand/brand.json
+- .claude/skills/visual-artifact/examples/brand/logo.svg
+- .claude/skills/visual-artifact/examples/recipes/api-change-review.json
+- .claude/skills/visual-artifact/examples/recipes/implementation-plan.json
+- .claude/skills/visual-artifact/examples/recipes/status-report.json
+- .claude/skills/visual-artifact/scripts/render.mjs
+- .github/instructions/memory.instructions.md
+>>>>>>> Stashed changes
 local_deployed_file_hashes:
   .agents/skills/simplify/SKILL.md: sha256:d5f59a810c858b1838342ed9baec873764506938c0eb02c352d0807a8200d07c
   .agents/skills/software-factory/SKILL.md: sha256:cfdf113f1f4c3c093e8f5b370c46cae5caabb02e0229e045e0665c255a9c8245
+<<<<<<< Updated upstream
+=======
+  .agents/skills/visual-artifact/SKILL.md: sha256:00abf88f2f6517e73397f41a5088994d39fca6fba962a4e2f17bce8f13c487cc
+  .agents/skills/visual-artifact/assets/components.js: sha256:2c6153d66fff4f95e9cfe1f3c4242cc83331906289af56de6f7c80059b69bd0d
+  .agents/skills/visual-artifact/assets/styles.css: sha256:248444a0b8fdcb6af59d51a973d4bb2107bce8b783e8a716a585517ff00f8546
+  .agents/skills/visual-artifact/examples/artifact.json: sha256:448b7235293eef9399dd22b3f3ec7af67bd2fd824a9a8a85c136238b2b252c58
+  .agents/skills/visual-artifact/examples/brand/brand.css: sha256:e591ae712afc633d760343ef336fee641068020ecf169e5a0bc155ce05e501c3
+  .agents/skills/visual-artifact/examples/brand/brand.json: sha256:34356fa6051f9977d3c1c121d033af3abfc0f9ea7a542264db57c67f15287141
+  .agents/skills/visual-artifact/examples/brand/logo.svg: sha256:c2764ff3e0937ed98f497a7e43a290c25313e85b38bbe6390da98f8abc508c4a
+  .agents/skills/visual-artifact/examples/recipes/api-change-review.json: sha256:533aecd2dffa3fb044a7a63a0cbc5a08a432d914a98f5b3fc03a7233822f6eac
+  .agents/skills/visual-artifact/examples/recipes/implementation-plan.json: sha256:5a53aa58a7395b74165caed5fbc21341595f563ed4b879c93c932d9d4283ba2c
+  .agents/skills/visual-artifact/examples/recipes/status-report.json: sha256:03630cd4911e4540b24af79cb8dbbb5219e9f2d637fe907e960a380372f9febc
+  .agents/skills/visual-artifact/scripts/render.mjs: sha256:42b75851174091e7ae49d954b3e3225573c3844b2460b2c7f519721bb2af1b59
+  .claude/rules/code.md: sha256:8ce8cefab8aa5683552d515feacc271be68d28223b735e8e2fc2bc7064f4209f
+  .claude/rules/csharp.md: sha256:664f3937adde55df340885d412d8ac84c2baa82781e2e9367639212ed2b43788
+  .claude/rules/documentation.md: sha256:42dcf536794c9bebab03f937fa92a675d6dfbace94e771119d76a825c225ccf2
+  .claude/rules/memory.md: sha256:6518bd6183a1431f9cb3408e83a4513669ae3aa4a47dbc0e8091a1d923b881b0
+  .claude/rules/typescript.md: sha256:b470c1819eadec04bb8c207813ccfe0f3871f75ac7c10e496301b1e4a75aa2c3
+  .claude/skills/humanize-writing/SKILL.md: sha256:f4496d49dc7591e54fe477bf85d5325c2b49ef8186ab90fbb04d5dab7a1dc53c
+  .claude/skills/humanize-writing/references/rewrite-playbook.md: sha256:90bb470e724538a7e69837686473762d6505ed7c30b79eb5d3172f1ce27d3ff3
+  .claude/skills/humanize-writing/references/tells.md: sha256:6266432d9278c2f1ef1e2b20f541bdd48b9464983b8d0351461bef10f2b3aa8b
+  .claude/skills/humanize-writing/scripts/aiism_scan.py: sha256:8971ac6097c8d3197e8e5cd4f25bf3944c3ad0bf3c7fbae2c33bae6f62e7de06
+  .claude/skills/humanize-writing/skill-quality-report.json: sha256:b4f78da5228cde16482a8a2d6103f8c8811445d775be22a8ce8e7c37293a0e4b
+  .claude/skills/prove-it/SKILL.md: sha256:6488cced600480f982fbf530bb680ed237d2bbb1e61e1d9088fc7af6231e9cb2
+  .claude/skills/visual-artifact/SKILL.md: sha256:00abf88f2f6517e73397f41a5088994d39fca6fba962a4e2f17bce8f13c487cc
+  .claude/skills/visual-artifact/assets/components.js: sha256:2c6153d66fff4f95e9cfe1f3c4242cc83331906289af56de6f7c80059b69bd0d
+  .claude/skills/visual-artifact/assets/styles.css: sha256:248444a0b8fdcb6af59d51a973d4bb2107bce8b783e8a716a585517ff00f8546
+  .claude/skills/visual-artifact/examples/artifact.json: sha256:448b7235293eef9399dd22b3f3ec7af67bd2fd824a9a8a85c136238b2b252c58
+  .claude/skills/visual-artifact/examples/brand/brand.css: sha256:e591ae712afc633d760343ef336fee641068020ecf169e5a0bc155ce05e501c3
+  .claude/skills/visual-artifact/examples/brand/brand.json: sha256:34356fa6051f9977d3c1c121d033af3abfc0f9ea7a542264db57c67f15287141
+  .claude/skills/visual-artifact/examples/brand/logo.svg: sha256:c2764ff3e0937ed98f497a7e43a290c25313e85b38bbe6390da98f8abc508c4a
+  .claude/skills/visual-artifact/examples/recipes/api-change-review.json: sha256:533aecd2dffa3fb044a7a63a0cbc5a08a432d914a98f5b3fc03a7233822f6eac
+  .claude/skills/visual-artifact/examples/recipes/implementation-plan.json: sha256:5a53aa58a7395b74165caed5fbc21341595f563ed4b879c93c932d9d4283ba2c
+  .claude/skills/visual-artifact/examples/recipes/status-report.json: sha256:03630cd4911e4540b24af79cb8dbbb5219e9f2d637fe907e960a380372f9febc
+  .claude/skills/visual-artifact/scripts/render.mjs: sha256:42b75851174091e7ae49d954b3e3225573c3844b2460b2c7f519721bb2af1b59
+  .github/instructions/memory.instructions.md: sha256:80a6d31c958ff6876f07307cc61f69371f662f6125f498e4576570b07bc3dec3
+>>>>>>> Stashed changes
